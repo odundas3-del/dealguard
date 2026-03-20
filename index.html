@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DealGuard — Is It a Good Deal?</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><text x='16' y='22' font-size='16' font-weight='bold' fill='white' text-anchor='middle' font-family='system-ui'>DG</text></svg>">
+</head>
+<body>
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="logo">DealGuard</a>
+      <div class="nav-links">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#extension" class="nav-cta">Get Extension</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Is that Amazon deal <span class="highlight">actually</span> a good price?</h1>
+      <p class="hero-sub">Paste any Amazon.ca product link and we'll show you the real price history. Stop overpaying.</p>
+
+      <div class="search-box">
+        <input type="text" id="urlInput" placeholder="Paste an Amazon.ca product link..." autocomplete="off">
+        <button id="checkBtn">Check Price</button>
+      </div>
+      <p class="search-hint">e.g. https://www.amazon.ca/dp/B09V3KXJPB</p>
+
+      <!-- Error message -->
+      <div id="errorMsg" class="error-msg" style="display: none;"></div>
+    </div>
+  </section>
+
+  <!-- Results (hidden until search) -->
+  <section id="results" class="results" style="display: none;">
+    <div class="results-inner">
+      <!-- Product Info -->
+      <div class="product-info">
+        <img id="productImage" src="" alt="Product image" class="product-img">
+        <div class="product-details">
+          <h2 id="productTitle"></h2>
+          <div class="price-row">
+            <span class="current-price" id="currentPrice"></span>
+            <span class="verdict-badge" id="verdictBadge"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Price Stats -->
+      <div class="stats-grid">
+        <div class="stat-card green">
+          <span class="stat-label">Lowest Price</span>
+          <span class="stat-value" id="lowestPrice">—</span>
+        </div>
+        <div class="stat-card blue">
+          <span class="stat-label">Average Price</span>
+          <span class="stat-value" id="averagePrice">—</span>
+        </div>
+        <div class="stat-card red">
+          <span class="stat-label">Highest Price</span>
+          <span class="stat-value" id="highestPrice">—</span>
+        </div>
+      </div>
+
+      <!-- Price Chart -->
+      <div class="chart-section">
+        <h3>Price History</h3>
+        <img id="priceChart" src="" alt="Price history chart" class="chart-img">
+        <p class="chart-credit">Chart data from CamelCamelCamel</p>
+      </div>
+
+      <!-- Verdict -->
+      <div class="verdict-section" id="verdictSection">
+        <div class="verdict-icon" id="verdictIcon"></div>
+        <h3 id="verdictTitle"></h3>
+        <p id="verdictDetail"></p>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-box">
+        <p>Want deal alerts on every Amazon page automatically?</p>
+        <a href="#extension" class="cta-btn">Get the Free Extension</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading -->
+  <section id="loading" class="loading" style="display: none;">
+    <div class="spinner"></div>
+    <p>Checking price history...</p>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="how-it-works">
+    <div class="section-inner">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Paste the Link</h3>
+          <p>Copy any Amazon.ca product URL and paste it above.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>See the History</h3>
+          <p>We pull the full price history so you can see how the price has changed over time.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Make a Smart Choice</h3>
+          <p>Buy now if it's a great deal, or wait if it's been cheaper before.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Extension Section -->
+  <section id="extension" class="extension-section">
+    <div class="section-inner">
+      <h2>Get the Chrome Extension</h2>
+      <p>See deal verdicts automatically on every Amazon.ca product page. Track your budget and see how much you've saved.</p>
+      <div class="extension-features">
+        <div class="feature">
+          <span class="feature-icon">📊</span>
+          <span>Price history on every product</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">💰</span>
+          <span>Monthly budget tracker</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🟢</span>
+          <span>Instant good/bad deal verdicts</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">📈</span>
+          <span>See how much you've saved</span>
+        </div>
+      </div>
+      <a href="#" class="cta-btn" id="downloadBtn">Coming Soon to Chrome Web Store</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">DealGuard</span>
+      <div class="footer-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 DealGuard. Built in Canada.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
